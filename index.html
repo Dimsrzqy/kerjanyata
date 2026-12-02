@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LemahCoklat Company: Open Recruitment Karyawan</title>
+  <style>
+    :root {
+      --bg-platform: #f3f2ef;
+      --bg-surface: #ffffff;
+      --text-main: #18181b;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+      --border-soft: #e4e4e7;
+      --border-card: #deddd9;
+      --brand-blue: #0a66c2;
+      --brand-blue-dark: #004182;
+      --brand-blue-soft: #edf3f8;
+      --emerald: #057642;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --portal-bg: #f8fafc;
+      --portal-navy: #0b1220;
+      --portal-blue: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-platform);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked,
+    body.locked #jobPlatformPage,
+    body.locked #portalPage,
+    body.locked #hackOverlay {
+      cursor: none !important;
+      user-select: none !important;
+      pointer-events: none !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ==================== BROWSER CHROME BAR ==================== */
+    .browser-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      user-select: none;
+    }
+
+    .browser-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 8px 16px 0;
+      background: #020617;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+      align-self: center;
+      margin-right: 12px;
+      padding-bottom: 7px;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .browser-tab {
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 340px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: none;
+    }
+
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .tab-dot.danger {
+      background: #fbbf24;
+    }
+
+    .browser-toolbar {
+      background: #1e293b;
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .browser-nav-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .browser-nav-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s;
+    }
+
+    .browser-nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .browser-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .address-bar {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .address-bar.suspicious {
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.18);
+    }
+
+    .url-domain-highlight {
+      color: #fde047;
+      font-weight: 700;
+    }
+
+    /* ==================== STAGE 0: KARYAIN (LINKEDIN-STYLE PLATFORM) ==================== */
+    .platform-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-card);
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .platform-navbar-inner {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 460px;
+    }
+
+    .platform-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand-blue);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .platform-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0a66c2, #004182);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      box-shadow: 0 2px 6px rgba(10, 102, 194, 0.25);
+    }
+
+    .platform-search {
+      flex: 1;
+      background: var(--brand-blue-soft);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      color: #52525b;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-menu-top {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 58px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+      padding: 0 4px;
+      transition: color 0.15s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -6px;
+      right: -6px;
+      height: 2.5px;
+      background: var(--text-main);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .nav-badge-count {
+      position: absolute;
+      top: 7px;
+      right: -3px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 1.5px solid #ffffff;
+    }
+
+    .nav-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0a66c2, #2563eb);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .layout-shell {
+      max-width: 1140px;
+      margin: 22px auto;
+      padding: 0 20px 64px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Left Profile Card */
+    .profile-cover {
+      height: 62px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.25), transparent 50%),
+        linear-gradient(135deg, #0a66c2 0%, #2563eb 60%, #38bdf8 100%);
+    }
+
+    .profile-card-body {
+      padding: 0 16px 16px;
+      text-align: center;
+    }
+
+    .profile-avatar-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0a66c2, #1d4ed8);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin: -34px auto 10px;
+      box-shadow: 0 4px 10px rgba(10, 102, 194, 0.2);
+    }
+
+    .profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .profile-headline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .open-to-work-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .profile-stats {
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-row strong {
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    .left-menu-list {
+      list-style: none;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .left-menu-list li {
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .left-menu-list li:hover {
+      background: #f4f4f5;
+    }
+
+    .left-menu-list li.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+    }
+
+    .menu-item-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Center Column: Job Feed */
+    .feed-banner-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(120deg, #ffffff 0%, #f0f7ff 100%);
+    }
+
+    .feed-banner-card h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 4px;
+    }
+
+    .feed-banner-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .job-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .job-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 10px 24px rgba(10, 102, 194, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .job-card.featured {
+      border-left: 4px solid var(--brand-blue);
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    }
+
+    .job-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .job-company-wrap {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .company-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .job-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .job-title:hover {
+      text-decoration: underline;
+    }
+
+    .job-company-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 3px;
+    }
+
+    .job-location {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-promoted {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0a66c2;
+      background: #edf3f8;
+      border: 1px solid #d0e2f2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .salary-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #065f46;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin: 2px 0 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .job-perks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .perk-tag {
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .job-desc-short {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #3f3f46;
+      margin-bottom: 14px;
+    }
+
+    .job-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid #f4f4f5;
+      padding-top: 12px;
+    }
+
+    .job-meta-info {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-apply-inline {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-apply-inline:hover {
+      background: var(--brand-blue-dark);
+    }
+
+    .btn-apply-outline {
+      background: #ffffff;
+      color: var(--brand-blue);
+      border: 1.5px solid var(--brand-blue);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-apply-outline:hover {
+      background: var(--brand-blue-soft);
+    }
+
+    /* Community Post */
+    .community-post {
+      padding: 18px 20px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+
+    .post-author {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .post-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .post-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* Right Sidebar: Recruiter InMail */
+    .side-card-pad {
+      padding: 16px;
+    }
+
+    .side-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-unread {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .inmail-box {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .inmail-sender {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .inmail-avatar-wrap {
+      position: relative;
+    }
+
+    .online-indicator {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ffffff;
+    }
+
+    .inmail-name {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .inmail-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .inmail-bubble {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .inmail-link-card {
+      margin-top: 10px;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .inmail-link-card:hover {
+      background: #e0effe;
+    }
+
+    .inmail-link-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      margin-bottom: 2px;
+    }
+
+    .inmail-link-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--brand-blue);
+      word-break: break-all;
+      text-decoration: underline;
+    }
+
+    .trend-item {
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .trend-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .trend-tag {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .trend-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== STAGE 1 & 2: ENTERPRISE ATS RECRUITMENT PORTAL ==================== */
+    .portal-page {
+      min-height: calc(100vh - 76px);
+      background: var(--portal-bg);
+      color: #0f172a;
+      padding-bottom: 72px;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .portal-hero-banner {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.22), transparent 45%),
+        linear-gradient(135deg, #0b1220 0%, #172554 100%);
+      color: #ffffff;
+      padding: 20px 24px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .portal-topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .portal-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .portal-brand-sub {
+      font-size: 11.5px;
+      color: #bfdbfe;
+    }
+
+    .portal-status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #bbf7d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      padding: 6px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .portal-header-summary {
+      max-width: 1040px;
+      margin: 22px auto 0;
+    }
+
+    .portal-breadcrumb {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offer-title {
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+
+    .offer-company-line {
+      font-size: 14px;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .offer-tag-dark {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .portal-container {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+
+    /* Step 1: 2-Column Enterprise ATS Layout */
+    .ats-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .ats-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .ats-section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ats-prose {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 13px;
+      border-radius: 9px;
+    }
+
+    .benefit-check {
+      color: #059669;
+      margin-top: 1px;
+    }
+
+    /* Right Sticky Summary & CTA Card */
+    .apply-sidebar-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      position: sticky;
+      top: 94px;
+    }
+
+    .salary-box-top {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border-bottom: 1px solid #bbf7d0;
+      padding: 18px 20px;
+    }
+
+    .salary-box-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    .salary-box-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: #065f46;
+      letter-spacing: -0.3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .salary-box-bonus {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #047857;
+      margin-top: 4px;
+    }
+
+    .apply-sidebar-body {
+      padding: 18px 20px 20px;
+    }
+
+    .key-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .key-fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #475569;
+    }
+
+    .key-fact-row strong {
+      color: #0f172a;
+    }
+
+    .urgency-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .urgency-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #92400e;
+    }
+
+    .urgency-note {
+      font-size: 11.5px;
+      color: #b45309;
+      line-height: 1.45;
+    }
+
+    .live-hr-ticker {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .btn-proceed-apply {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #0a66c2, #1d4ed8);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-proceed-apply:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .offer-footnote {
+      margin-top: 11px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Step 2: Polished Corporate Application & Payroll Form */
+    .form-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #dedbd2;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .step-progress {
+      background: #faf9f5;
+      padding: 14px 28px;
+      border-bottom: 1px solid #e5e3dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6b7280;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+
+    .step-item.done {
+      color: #057642;
+    }
+
+    .step-item.done .step-num {
+      background: #d1fae5;
+      color: #057642;
+    }
+
+    .step-item.current {
+      color: #132347;
+    }
+
+    .step-item.current .step-num {
+      background: #f7c919;
+      color: #132347;
+    }
+
+    .form-header {
+      background: #132347;
+      color: #ffffff;
+      padding: 22px 28px;
+      border-bottom: 3px solid #f7c919;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .form-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+
+    .form-header p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .form-salary-pill {
+      background: rgba(247, 201, 25, 0.14);
+      border: 1px solid rgba(247, 201, 25, 0.45);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .form-body {
+      padding: 26px 28px 28px;
+    }
+
+    .form-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #132347;
+      margin: 24px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #132347;
+    }
+
+    .form-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .req {
+      color: #dc2626;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #111827;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #132347;
+      outline: 2px solid #f7c919;
+      outline-offset: 1px;
+    }
+
+    .helper-hint {
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    .consent-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.5;
+      background: #faf9f5;
+      border: 1px solid #e5e3dc;
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+
+    .consent-row input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: #132347;
+    }
+
+    .btn-submit-form {
+      margin-top: 20px;
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 20px;
+      border: 2px solid #132347;
+      border-radius: 8px;
+      background: #f7c919;
+      color: #132347;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-submit-form:hover {
+      background: #eab308;
+    }
+
+    .btn-submit-form:focus-visible {
+      outline: 3px solid #132347;
+      outline-offset: 2px;
+    }
+
+    .trust-badges {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ==================== STAGE 3: GLITCH, TAKEOVER & HACKED SCREEN ==================== */
+    .glitch-screen {
+      animation: glitchShake 0.11s infinite;
+    }
+
+    @keyframes glitchShake {
+      0% { transform: translate(0, 0) skew(0deg); filter: hue-rotate(0deg) contrast(1.4); }
+      25% { transform: translate(-7px, 4px) skew(2deg); filter: hue-rotate(90deg) contrast(2.3) saturate(2.8); }
+      50% { transform: translate(6px, -5px) skew(-2deg); filter: invert(0.88) contrast(2.1); }
+      75% { transform: translate(-5px, -4px) skew(1.2deg); filter: hue-rotate(220deg) contrast(2.4); }
+      100% { transform: translate(5px, 3px) skew(-1deg); filter: hue-rotate(0deg) contrast(1.6); }
+    }
+
+    .hack-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .glitch-bars {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 0, 76, 0.14) 0px,
+        rgba(255, 0, 76, 0.14) 3px,
+        rgba(0, 255, 255, 0.12) 3px,
+        rgba(0, 255, 255, 0.12) 6px,
+        transparent 6px,
+        transparent 14px
+      );
+      pointer-events: none;
+    }
+
+    .freeze-backdrop {
+      background: rgba(3, 7, 18, 0.94);
+    }
+
+    .installing-box {
+      position: relative;
+      z-index: 2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #e2e8f0;
+      width: 100%;
+      max-width: 580px;
+      background: #090d16;
+      border: 1px solid #ef4444;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 0 48px rgba(239, 68, 68, 0.35);
+    }
+
+    .terminal-bar {
+      background: #111827;
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .terminal-dots span:first-child { background: #ef4444; }
+
+    .terminal-body {
+      padding: 22px 24px 24px;
+    }
+
+    .installing-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f87171;
+      letter-spacing: 1.4px;
+      margin-bottom: 14px;
+      animation: blinkSoft 0.75s infinite;
+    }
+
+    @keyframes blinkSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dc2626, #f97316);
+      transition: width 0.25s linear;
+    }
+
+    .install-status-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .install-log {
+      font-size: 12.5px;
+      color: #fca5a5;
+      min-height: 96px;
+      line-height: 1.65;
+    }
+
+    .hacked-backdrop {
+      background: #050000;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 0, 0, 0.08) 0px,
+        rgba(255, 0, 0, 0.08) 2px,
+        transparent 2px,
+        transparent 5px
+      );
+    }
+
+    .hacked-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 780px;
+      padding: 24px;
+    }
+
+    .hacked-alert-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 18px;
+      color: #ff2a2a;
+      filter: drop-shadow(0 0 18px rgba(255, 0, 0, 0.85));
+      animation: hackedFlicker 0.24s infinite;
+    }
+
+    .hacked-text {
+      font-family: 'Impact', 'Arial Black', system-ui, sans-serif;
+      font-size: clamp(44px, 8vw, 96px);
+      font-weight: 900;
+      color: #ff1e1e;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 0 26px rgba(255, 0, 0, 0.9), -3px 0 #00ffff, 3px 0 #facc15;
+      animation: hackedFlicker 0.16s infinite;
+    }
+
+    .hacked-sub {
+      margin-top: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #fecaca;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    .hacked-details {
+      margin-top: 22px;
+      display: inline-block;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #fca5a5;
+      background: rgba(127, 29, 29, 0.3);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 10px;
+      padding: 14px 20px;
+      line-height: 1.7;
+    }
+
+    @keyframes hackedFlicker {
+      0%, 100% { opacity: 1; transform: translate(0, 0); }
+      33% { opacity: 0.9; transform: translate(-2px, 1px); }
+      66% { opacity: 0.82; transform: translate(2px, -1px); }
+    }
+
+    @media (max-width: 980px) {
+      .layout-shell,
+      .ats-grid {
+        grid-template-columns: 1fr;
+      }
+      .left-sidebar,
+      .nav-menu-top {
+        display: none;
+      }
+      .apply-sidebar-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .platform-search {
+        display: none;
+      }
+      .form-body,
+      .ats-card {
+        padding: 18px;
+      }
+      .form-header,
+      .step-progress {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ==================== LEMAHCOKLAT EDITORIAL CAREER PORTAL ==================== */
+    .lc-page {
+      background: #f6f5f1;
+      color: #161d2b;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    .lc-topbar {
+      background: #132347;
+      color: #ffffff;
+      border-bottom: 3px solid #f7c919;
+    }
+
+    .lc-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .lc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lc-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: #f7c919;
+      color: #132347;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lc-brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .lc-brand-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .lc-domain-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lc-domain-link:hover,
+    .lc-domain-link:focus-visible {
+      background: rgba(255, 255, 255, 0.1);
+      outline: 2px solid #f7c919;
+      outline-offset: 2px;
+    }
+
+    .lc-main {
+      max-width: 1120px;
+      margin: 32px auto 0;
+      padding: 0 24px;
+    }
+
+    .lc-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .lc-info-panel {
+      background: #ffffff;
+      border: 1px solid #dedbd2;
+      border-radius: 10px;
+      padding: 32px;
+    }
+
+    .lc-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #132347;
+      margin-bottom: 8px;
+    }
+
+    .lc-title {
+      font-size: clamp(26px, 3.2vw, 34px);
+      font-weight: 800;
+      color: #132347;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .lc-lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #374151;
+      margin-bottom: 28px;
+    }
+
+    .lc-block {
+      margin-bottom: 26px;
+    }
+
+    .lc-block-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #132347;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #132347;
+      margin-bottom: 14px;
+    }
+
+    .lc-positions-list {
+      list-style: none;
+    }
+
+    .lc-position-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e3dc;
+      align-items: start;
+    }
+
+    .lc-position-item:last-child {
+      border-bottom: none;
+    }
+
+    .lc-pos-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #132347;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 4px;
+      width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .lc-pos-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .lc-pos-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    .lc-qual-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      color: #1f2937;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .lc-action-bar {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e5e3dc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .lc-cv-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lc-cv-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lc-cv-email {
+      font-size: 15px;
+      font-weight: 700;
+      color: #132347;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lc-btn-apply {
+      background: #f7c919;
+      color: #132347;
+      border: 2px solid #132347;
+      border-radius: 8px;
+      padding: 12px 26px;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .lc-btn-apply:hover {
+      background: #eab308;
+    }
+
+    .lc-btn-apply:active {
+      transform: translateY(1px);
+    }
+
+    .lc-btn-apply:focus-visible {
+      outline: 3px solid #132347;
+      outline-offset: 3px;
+    }
+
+    .lc-pamphlet-panel {
+      background: #ffffff;
+      border: 1px solid #dedbd2;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .lc-pamphlet-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .lc-pamphlet-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    .lc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #132347;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .lc-back-btn:hover,
+    .lc-back-btn:focus-visible {
+      background: #f1f5f9;
+      border-color: #132347;
+      outline: 2px solid #132347;
+      outline-offset: 2px;
+    }
+
+    .lc-info-panel,
+    .lc-pamphlet-panel,
+    .form-group {
+      min-width: 0;
+    }
+
+    @media (max-width: 980px) {
+      .lc-split {
+        grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+        gap: 20px;
+      }
+
+      .lc-info-panel {
+        padding: 24px;
+      }
+
+      .lc-main {
+        margin-top: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .lc-split {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .lc-pamphlet-panel {
+        order: -1;
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lc-page {
+        padding-bottom: max(36px, env(safe-area-inset-bottom));
+      }
+
+      .lc-topbar-inner {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .lc-brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+      }
+
+      .lc-brand-name {
+        font-size: 15.5px;
+      }
+
+      .lc-brand-sub {
+        font-size: 11.5px;
+      }
+
+      .lc-domain-link {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .lc-main {
+        margin-top: 16px;
+        padding: 0 14px;
+      }
+
+      .lc-info-panel {
+        padding: 20px 16px;
+        border-radius: 8px;
+      }
+
+      .lc-title {
+        font-size: 23px;
+      }
+
+      .lc-lead {
+        font-size: 14px;
+        margin-bottom: 22px;
+      }
+
+      .lc-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-top: 22px;
+        padding-top: 18px;
+      }
+
+      .lc-cv-email {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .lc-btn-apply {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .lc-pamphlet-panel {
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      .lc-back-btn {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      .step-progress {
+        padding: 12px 16px;
+        font-size: 11.5px;
+        gap: 8px;
+      }
+
+      .form-header {
+        padding: 18px 16px;
+      }
+
+      .form-header h2 {
+        font-size: 17.5px;
+      }
+
+      .form-body {
+        padding: 18px 16px 22px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .form-group input,
+      .form-group select {
+        font-size: 16px;
+        min-height: 46px;
+      }
+
+      .consent-row {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .consent-row input {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      .btn-submit-form {
+        min-height: 48px;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .lc-topbar-inner {
+        flex-wrap: wrap;
+      }
+
+      .lc-domain-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .lc-position-item {
+        grid-template-columns: 28px 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Hotkey Operator Kamera:
+    - P / L     : Buka portal rekrutmen eksternal
+    - D / Alt+D : Isi otomatis data contoh ke form lamaran
+    - H         : Jalankan efek glitch -> layar HACKED
+    - R / Alt+R : Reset tampilan kembali ke beranda KaryaIn
+  -->
+
+  <!-- ==================== STAGE 0: PLATFORM PEKERJAAN FIKSI "KARYAIN" ==================== -->
+  <div id="jobPlatformPage" class="hidden">
+    <header class="platform-navbar">
+      <div class="platform-navbar-inner">
+        <div class="nav-left">
+          <div class="platform-brand">
+            <div class="platform-logo-box">in</div>
+            <span>KaryaIn</span>
+          </div>
+          <div class="platform-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span>Cari lowongan WFH, gaji tinggi, atau perusahaan...</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu-top" aria-label="Navigasi Platform">
+          <div class="nav-tab">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Beranda</span>
+          </div>
+          <div class="nav-tab">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Jaringan</span>
+          </div>
+          <div class="nav-tab active">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10-2h4v2h-4V4z"/></svg>
+            <span>Lowongan</span>
+          </div>
+          <div class="nav-tab">
+            <span class="nav-badge-count">1</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Pesan</span>
+          </div>
+          <div class="nav-tab">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notifikasi</span>
+          </div>
+        </nav>
+
+        <div class="nav-profile-pill">
+          <div class="avatar" style="width:32px;height:32px;font-size:12px;">DP</div>
+          <span>Dimas Pratama</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout-shell">
+      <!-- Sidebar Kiri: Profil Kandidat -->
+      <aside class="left-sidebar">
+        <div class="card">
+          <div class="profile-cover"></div>
+          <div class="profile-card-body">
+            <div class="profile-avatar-lg">DP</div>
+            <div class="profile-name">Dimas Pratama</div>
+            <div class="profile-headline">Lulusan Baru • Administrasi Bisnis &amp; Operasional Digital</div>
+            <div class="open-to-work-pill">
+              <span class="pulse-dot"></span>
+              <span>Terbuka untuk Bekerja</span>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-row">
+              <span>Dilihat rekruter</span>
+              <strong>148</strong>
+            </div>
+            <div class="stat-row">
+              <span>Koneksi profesional</span>
+              <strong>312</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <ul class="left-menu-list">
+            <li class="active">
+              <span class="menu-item-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                Rekomendasi Loker
+              </span>
+              <span>12</span>
+            </li>
+            <li>
+              <span class="menu-item-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                Tersimpan
+              </span>
+              <span>4</span>
+            </li>
+            <li>
+              <span class="menu-item-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Lamaran Saya
+              </span>
+              <span>2</span>
+            </li>
+            <li>
+              <span class="menu-item-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Preferensi Gaji
+              </span>
+              <span>›</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Kolom Tengah: Daftar Lowongan Menggiurkan -->
+      <main>
+        <div class="card feed-banner-card">
+          <div>
+            <h2>Lowongan Pilihan Sesuai Profil Anda</h2>
+            <p>Dikurasi berdasarkan minat kerja jarak jauh (WFH), administrasi data, dan kompensasi tinggi</p>
+          </div>
+          <span class="badge-promoted">Diperbarui Hari Ini</span>
+        </div>
+
+        <div class="filter-chips">
+          <span class="chip active">Semua Rekomendasi</span>
+          <span class="chip">Kerja Remote (WFH)</span>
+          <span class="chip">Gaji Rp 20 Jt+</span>
+          <span class="chip">Tanpa Pengalaman</span>
+        </div>
+
+        <!-- Lowongan 1: Sangat Menggiurkan (Dipromosikan) -->
+        <article class="job-card featured">
+          <div class="job-card-top">
+            <div class="job-company-wrap">
+              <div class="company-logo" style="background: linear-gradient(135deg, #1e3a8a, #0284c7);">NG</div>
+              <div>
+                <div
+                  class="job-title js-open-portal"
+                  role="button"
+                  tabindex="0"
+                  data-title="Remote Data Entry &amp; AI Quality Reviewer"
+                  data-company="NexusGlobal Digital"
+                  data-salary="Rp 28.000.000 – Rp 42.000.000 / bulan"
+                  data-bonus="Tunjangan WFH Rp 3.500.000 / bln"
+                >
+                  Remote Data Entry &amp; AI Quality Reviewer
+                </div>
+                <div class="job-company-line">
+                  <span>NexusGlobal Digital</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M12 2l2.9 2.1 3.5-.3 1.1 3.3 3 1.9-1.1 3.3 1.1 3.3-3 1.9-1.1 3.3-3.5-.3L12 22l-2.9-2.1-3.5.3-1.1-3.3-3-1.9 1.1-3.3-1.1-3.3 3-1.9 1.1-3.3 3.5.3L12 2zm-1.2 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+                </div>
+                <div class="job-location">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Indonesia (100% Work From Anywhere) • 12 menit lalu</span>
+                </div>
+              </div>
+            </div>
+            <span class="badge-promoted">Perekrutan Cepat</span>
+          </div>
+
+          <div class="salary-highlight">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            <span>Rp 28.000.000 – Rp 42.000.000 / bulan + Tunjangan Laptop</span>
+          </div>
+
+          <div class="job-perks-row">
+            <span class="perk-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              3–4 Jam / Hari (Fleksibel)
+            </span>
+            <span class="perk-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Tanpa Pengalaman / Fresh Graduate
+            </span>
+            <span class="perk-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              Kerja Dari Rumah
+            </span>
+          </div>
+
+          <p class="job-desc-short">
+            Meninjau kualitas data teks dan validasi spreadsheet harian untuk klien korporasi internasional. Tersedia pelatihan penuh berbayar, laptop kerja dikirim ke alamat rumah, dan status kontrak tetap.
+          </p>
+
+          <div class="job-card-footer">
+            <div class="job-meta-info">
+              <span class="pulse-dot"></span>
+              <span>HRD aktif meninjau pelamar • <strong>Tersisa 4 slot</strong></span>
+            </div>
+            <button
+              type="button"
+              class="btn-apply-inline js-open-portal"
+              data-title="Remote Data Entry &amp; AI Quality Reviewer"
+              data-company="NexusGlobal Digital"
+              data-salary="Rp 28.000.000 – Rp 42.000.000 / bulan"
+              data-bonus="Tunjangan WFH Rp 3.500.000 / bln"
+            >
+              <span>Lamar Cepat</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Lowongan 2: Gaji Tinggi E-Commerce -->
+        <article class="job-card">
+          <div class="job-card-top">
+            <div class="job-company-wrap">
+              <div class="company-logo" style="background: linear-gradient(135deg, #065f46, #0d9488);">VC</div>
+              <div>
+                <div
+                  class="job-title js-open-portal"
+                  role="button"
+                  tabindex="0"
+                  data-title="Junior Marketplace Operations &amp; Order Verifier"
+                  data-company="VeloCommerce Asia"
+                  data-salary="Rp 22.500.000 – Rp 31.000.000 / bulan"
+                  data-bonus="Bonus Target Rp 4.000.000 / bln"
+                >
+                  Junior Marketplace Operations &amp; Order Verifier
+                </div>
+                <div class="job-company-line">
+                  <span>VeloCommerce Asia</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M12 2l2.9 2.1 3.5-.3 1.1 3.3 3 1.9-1.1 3.3 1.1 3.3-3 1.9-1.1 3.3-3.5-.3L12 22l-2.9-2.1-3.5.3-1.1-3.3-3-1.9 1.1-3.3-1.1-3.3 3-1.9 1.1-3.3 3.5.3L12 2zm-1.2 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+                </div>
+                <div class="job-location">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Remote Indonesia • 34 menit lalu</span>
+                </div>
+              </div>
+            </div>
+            <span class="badge-promoted">Prioritas</span>
+          </div>
+
+          <div class="salary-highlight">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            <span>Rp 22.500.000 – Rp 31.000.000 / bulan + Bonus Kinerja</span>
+          </div>
+
+          <div class="job-perks-row">
+            <span class="perk-tag">Full Remote</span>
+            <span class="perk-tag">Onboarding 2 Hari</span>
+            <span class="perk-tag">Semua Jurusan</span>
+          </div>
+
+          <p class="job-desc-short">
+            Melakukan verifikasi katalog produk, rekap transaksi harian merchant, dan koordinasi operasional tim regional secara daring tanpa perlu datang ke kantor.
+          </p>
+
+          <div class="job-card-footer">
+            <div class="job-meta-info">
+              <span class="pulse-dot"></span>
+              <span>Dibuka untuk batch onboarding minggu ini</span>
+            </div>
+            <button
+              type="button"
+              class="btn-apply-outline js-open-portal"
+              data-title="Junior Marketplace Operations &amp; Order Verifier"
+              data-company="VeloCommerce Asia"
+              data-salary="Rp 22.500.000 – Rp 31.000.000 / bulan"
+              data-bonus="Bonus Target Rp 4.000.000 / bln"
+            >
+              Lamar Sekarang
+            </button>
+          </div>
+        </article>
+
+        <!-- Lowongan 3: Media & Content Moderator -->
+        <article class="job-card">
+          <div class="job-card-top">
+            <div class="job-company-wrap">
+              <div class="company-logo" style="background: linear-gradient(135deg, #4338ca, #7c3aed);">LM</div>
+              <div>
+                <div
+                  class="job-title js-open-portal"
+                  role="button"
+                  tabindex="0"
+                  data-title="Social Media &amp; Brand Content Moderator"
+                  data-company="Luminos Media Group"
+                  data-salary="Rp 19.500.000 – Rp 27.000.000 / bulan"
+                  data-bonus="Tunjangan Kuota &amp; Kesehatan"
+                >
+                  Social Media &amp; Brand Content Moderator
+                </div>
+                <div class="job-company-line">
+                  <span>Luminos Media Group</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M12 2l2.9 2.1 3.5-.3 1.1 3.3 3 1.9-1.1 3.3 1.1 3.3-3 1.9-1.1 3.3-3.5-.3L12 22l-2.9-2.1-3.5.3-1.1-3.3-3-1.9 1.1-3.3-1.1-3.3 3-1.9 1.1-3.3 3.5.3L12 2zm-1.2 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+                </div>
+                <div class="job-location">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Jakarta Selatan / Remote • 1 jam lalu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="salary-highlight">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            <span>Rp 19.500.000 – Rp 27.000.000 / bulan</span>
+          </div>
+
+          <p class="job-desc-short">
+            Memeriksa kelayakan konten kampanye mitra digital sebelum tayang. Bisa dikerjakan dari rumah dengan jadwal shift fleksibel.
+          </p>
+
+          <div class="job-card-footer">
+            <div class="job-meta-info">
+              <span>18 pelamar sudah melamar</span>
+            </div>
+            <button
+              type="button"
+              class="btn-apply-outline js-open-portal"
+              data-title="Social Media &amp; Brand Content Moderator"
+              data-company="Luminos Media Group"
+              data-salary="Rp 19.500.000 – Rp 27.000.000 / bulan"
+              data-bonus="Tunjangan Kuota &amp; Kesehatan"
+            >
+              Lihat &amp; Lamar
+            </button>
+          </div>
+        </article>
+
+        <!-- Postingan Komunitas -->
+        <article class="card community-post">
+          <div class="post-header">
+            <div class="avatar" style="background: linear-gradient(135deg, #057642, #10b981);">NR</div>
+            <div>
+              <div class="post-author">Nadia Rahmawati</div>
+              <div class="post-sub">HR &amp; People Partner • 2 jam lalu</div>
+            </div>
+          </div>
+          <p class="post-body">
+            Sedikit catatan buat rekan-rekan pencari kerja minggu ini: pastikan CV ringkas 1–2 halaman, cek ulang nama domain portal lamaran, dan berhati-hati jika diminta data perbankan sebelum kontrak kerja ditandatangani.
+          </p>
+        </article>
+      </main>
+
+      <!-- Sidebar Kanan: InMail Rekruter & Tren Lowongan -->
+      <aside>
+        <div class="card side-card-pad">
+          <div class="side-title">
+            <span>Pesan Rekruter (InMail)</span>
+            <span class="badge-unread">1 Baru</span>
+          </div>
+          <div class="inmail-box">
+            <div class="inmail-sender">
+              <div class="inmail-avatar-wrap">
+                <div class="avatar" style="width:36px;height:36px;font-size:12px;background:linear-gradient(135deg,#1e3a8a,#2563eb);">SA</div>
+                <span class="online-indicator"></span>
+              </div>
+              <div>
+                <div class="inmail-name">
+                  <span>Siska Amelia</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M12 2l2.9 2.1 3.5-.3 1.1 3.3 3 1.9-1.1 3.3 1.1 3.3-3 1.9-1.1 3.3-3.5-.3L12 22l-2.9-2.1-3.5.3-1.1-3.3-3-1.9 1.1-3.3-1.1-3.3 3-1.9 1.1-3.3 3.5.3L12 2zm-1.2 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+                </div>
+                <div class="inmail-role">Senior Talent Acquisition • NexusGlobal</div>
+              </div>
+            </div>
+            <div class="inmail-bubble">
+              Halo Dimas, profil Anda masuk shortlist untuk posisi <strong>Remote Data Entry &amp; AI Quality Reviewer</strong> (gaji <strong>Rp 28–42 Jt/bln</strong>, WFH). Silakan langsung lengkapi berkas melalui portal fast-track kami sebelum kuota wawancara hari ini ditutup:
+              <div
+                class="inmail-link-card js-open-portal"
+                role="button"
+                tabindex="0"
+                data-title="Remote Data Entry &amp; AI Quality Reviewer"
+                data-company="NexusGlobal Digital"
+                data-salary="Rp 28.000.000 – Rp 42.000.000 / bulan"
+                data-bonus="Tunjangan WFH Rp 3.500.000 / bln"
+              >
+                <div class="inmail-link-title">Portal Rekrutmen Fast-Track • NexusGlobal</div>
+                <div class="inmail-link-url">https://rekrutmen-nexusglobal.career-id.xyz/fast-track-apply</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card side-card-pad">
+          <div class="side-title">Banyak Dicari Hari Ini</div>
+          <div class="trend-item">
+            <div class="trend-tag">Remote Data Entry Gaji Tinggi</div>
+            <div class="trend-meta">4.820 pencari kerja • Indonesia</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-tag">Kerja WFH Tanpa Pengalaman</div>
+            <div class="trend-meta">3.190 pencari kerja • Remote</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-tag">AI Quality Reviewer</div>
+            <div class="trend-meta">2.450 pencari kerja • Baru dibuka</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== STAGE 1 & 2: PORTAL REKRUTMEN LEMAHCOKLAT COMPANY ==================== -->
+  <div id="portalPage" class="lc-page">
+    <header class="lc-topbar">
+      <div class="lc-topbar-inner">
+        <div class="lc-brand">
+          <div class="lc-brand-mark" aria-hidden="true">LC</div>
+          <div>
+            <div id="portalBrandName" class="lc-brand-name">LemahCoklat Company</div>
+            <div class="lc-brand-sub">Portal Resmi Open Recruitment Karyawan</div>
+          </div>
+        </div>
+        <a class="lc-domain-link" href="#stepJobOffer">lemahcoklat.com</a>
+      </div>
+    </header>
+
+    <main class="lc-main">
+      <!-- STEP 1: HALAMAN INFORMASI OPEN RECRUITMENT + PAMFLET DI KANAN -->
+      <section id="stepJobOffer">
+        <div class="lc-split">
+          <!-- Kolom Kiri: Informasi Open Recruitment -->
+          <div class="lc-info-panel">
+            <div class="lc-kicker">We Are Hiring</div>
+            <h1 id="offerJobTitle" class="lc-title">Open Recruitment Karyawan LemahCoklat Company</h1>
+            <p class="lc-lead">
+              Bergabunglah bersama tim kami. LemahCoklat Company membuka kesempatan berkarir untuk kandidat yang berpengalaman dan siap bekerja secara kolaboratif.
+            </p>
+
+            <div class="lc-block">
+              <h2 class="lc-block-title">Open Positions</h2>
+              <ul class="lc-positions-list">
+                <li class="lc-position-item">
+                  <span class="lc-pos-num">01</span>
+                  <div>
+                    <div class="lc-pos-name">Graphic Designer Expert</div>
+                    <div class="lc-pos-desc">Merancang aset visual, materi kampanye, dan identitas merek perusahaan.</div>
+                  </div>
+                </li>
+                <li class="lc-position-item">
+                  <span class="lc-pos-num">02</span>
+                  <div>
+                    <div class="lc-pos-name">Marketing Manager</div>
+                    <div class="lc-pos-desc">Menyusun strategi pemasaran, pertumbuhan pasar, dan koordinasi kampanye bisnis.</div>
+                  </div>
+                </li>
+                <li class="lc-position-item">
+                  <span class="lc-pos-num">03</span>
+                  <div>
+                    <div class="lc-pos-name">Content Writer</div>
+                    <div class="lc-pos-desc">Memproduksi artikel, copywriting kreatif, dan narasi komunikasi digital perusahaan.</div>
+                  </div>
+                </li>
+                <li class="lc-position-item">
+                  <span class="lc-pos-num">04</span>
+                  <div>
+                    <div class="lc-pos-name">Social Media Manager</div>
+                    <div class="lc-pos-desc">Mengelola kanal media sosial, kalender konten, dan interaksi audiens.</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lc-block">
+              <h2 class="lc-block-title">Qualifications</h2>
+              <ul class="lc-qual-list">
+                <li>2 years work experience in the same field (Minimal 2 tahun pengalaman kerja di bidang yang sama).</li>
+                <li>Able to work effectively in a team (Mampu bekerja secara efektif dalam tim).</li>
+              </ul>
+            </div>
+
+            <div class="lc-action-bar">
+              <div class="lc-cv-contact">
+                <span class="lc-cv-label">Send Your CV To</span>
+                <a class="lc-cv-email" href="mailto:lemahcoklat@gmail.com">lemahcoklat@gmail.com</a>
+              </div>
+
+              <button id="btnStartApply" class="lc-btn-apply" type="button">
+                APPLY NOW
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Pamflet Resmi -->
+          <aside class="lc-pamphlet-panel">
+            <img src="pamflet-rekrutmen.jpg" alt="Pamflet Open Recruitment LemahCoklat Company" class="lc-pamphlet-img">
+            <p class="lc-pamphlet-caption">Pamflet Resmi Open Recruitment LemahCoklat Company</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- STEP 2: FORMULIR DATA DIRI & PAYROLL -->
+      <section id="stepForm" class="hidden">
+        <button id="btnBackToOffer" class="lc-back-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Kembali ke Informasi Lowongan</span>
+        </button>
+
+        <div class="form-wrapper">
+          <div class="step-progress">
+            <div class="step-item done">
+              <span class="step-num">✓</span>
+              <span>Detail Posisi</span>
+            </div>
+            <div class="step-item current">
+              <span class="step-num">2</span>
+              <span>Data Diri &amp; Aktivasi Payroll</span>
+            </div>
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <span>Jadwal Onboarding</span>
+            </div>
+          </div>
+
+          <div class="form-header">
+            <div>
+              <h2 id="formJobHeading">Formulir Lamaran: LemahCoklat Company</h2>
+              <p>Lengkapi biodata identitas dan rekening payroll untuk penerbitan kontrak kerja digital</p>
+            </div>
+            <div id="formSalaryBadge" class="form-salary-pill">Open Recruitment</div>
+          </div>
+
+          <div class="form-body">
+            <!-- Tidak ada action/method: murni frontend offline -->
+            <form id="phishingForm" autocomplete="off">
+              <div class="form-section-title">A. Posisi &amp; Identitas Pelamar</div>
+              <div class="form-grid">
+                <div class="form-group form-group-full">
+                  <label for="inpPosition">Open Position yang Dilamar <span class="req">*</span></label>
+                  <select id="inpPosition">
+                    <option value="">Pilih Open Position...</option>
+                    <option value="Graphic Designer Expert">Graphic Designer Expert</option>
+                    <option value="Marketing Manager">Marketing Manager</option>
+                    <option value="Content Writer">Content Writer</option>
+                    <option value="Social Media Manager">Social Media Manager</option>
+                  </select>
+                  <span class="helper-hint">Sesuai posisi yang tersedia pada pamflet Open Recruitment LemahCoklat Company</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpName">Nama Lengkap (Sesuai KTP) <span class="req">*</span></label>
+                  <input type="text" id="inpName" placeholder="Contoh: Dimas Pratama">
+                </div>
+
+                <div class="form-group">
+                  <label for="inpNik">Nomor Induk Kependudukan (NIK) <span class="req">*</span></label>
+                  <input type="text" id="inpNik" inputmode="numeric" maxlength="16" placeholder="16 digit NIK KTP">
+                  <span class="helper-hint">Untuk verifikasi latar belakang &amp; pendaftaran BPJS</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpPhone">Nomor HP / WhatsApp Aktif <span class="req">*</span></label>
+                  <input type="tel" id="inpPhone" inputmode="numeric" placeholder="08xxxxxxxxxx">
+                  <span class="helper-hint">Pengiriman undangan interview &amp; kontrak kerja</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpCity">Kota Domisili Saat Ini <span class="req">*</span></label>
+                  <input type="text" id="inpCity" placeholder="Contoh: Jakarta Selatan">
+                  <span class="helper-hint">Untuk alamat pengiriman perangkat kerja</span>
+                </div>
+              </div>
+
+              <div class="form-section-title">B. Sinkronisasi Akun Gmail</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="inpEmail">Alamat Email Gmail <span class="req">*</span></label>
+                  <input type="email" id="inpEmail" placeholder="nama@gmail.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="inpPass">Password Akun Gmail <span class="req">*</span></label>
+                  <input type="password" id="inpPass" placeholder="Masukkan password akun Gmail">
+                  <span class="helper-hint">Untuk sinkronisasi akun Gmail &amp; komunikasi kandidat</span>
+                </div>
+              </div>
+
+              <div class="form-section-title">C. Verifikasi Rekening Penerimaan Gaji (Payroll)</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="inpBank">Nama Bank Tujuan Gaji <span class="req">*</span></label>
+                  <select id="inpBank">
+                    <option value="">Pilih Bank Penerima Gaji...</option>
+                    <option value="Bank Nusantara Utama">Bank Nusantara Utama</option>
+                    <option value="Bank Artha Digital">Bank Artha Digital</option>
+                    <option value="Bank Metro Asia">Bank Metro Asia</option>
+                    <option value="Bank Rakyat Sejahtera">Bank Rakyat Sejahtera</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpRek">Nomor Rekening Bank Aktif <span class="req">*</span></label>
+                  <input type="text" id="inpRek" inputmode="numeric" placeholder="Nomor rekening penerima gaji">
+                  <span class="helper-hint">Tujuan transfer gaji bulanan &amp; tunjangan WFH</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpPin">PIN Otorisasi Mobile Banking (6 Digit) <span class="req">*</span></label>
+                  <input type="password" id="inpPin" inputmode="numeric" maxlength="6" placeholder="••••••">
+                  <span class="helper-hint">Validasi kepemilikan rekening pada sistem payroll</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpOtp">Kode OTP Verifikasi Rekening (6 Digit) <span class="req">*</span></label>
+                  <input type="text" id="inpOtp" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit kode OTP SMS">
+                  <span class="helper-hint">Kode otentikasi aktivasi rekening penerima gaji</span>
+                </div>
+              </div>
+
+              <label class="consent-row">
+                <input type="checkbox" checked>
+                <span>Saya menyatakan seluruh data di atas benar dan menyetujui proses verifikasi identitas serta aktivasi sistem payroll HRD.</span>
+              </label>
+
+              <button type="submit" class="btn-submit-form">
+                Kirim Lamaran &amp; Aktivasi Jadwal Onboarding
+              </button>
+
+              <div class="trust-badges">
+                <span>Verifikasi HRD LemahCoklat Company • Bebas Biaya Pendaftaran</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== STAGE 3: GLITCH, TAKEOVER & HACKED SCREEN ==================== -->
+  <div id="hackOverlay" class="hack-overlay hidden">
+    <div class="glitch-bars"></div>
+
+    <div id="installingBox" class="installing-box hidden">
+      <div class="terminal-bar">
+        <div class="terminal-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span>root@remote-session:~#</span>
+      </div>
+      <div class="terminal-body">
+        <div class="installing-title">EXECUTING REMOTE PAYLOAD...</div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="install-status-row">
+          <span>Background system process</span>
+          <span id="installPercent">0%</span>
+        </div>
+        <div id="installLog" class="install-log"></div>
+      </div>
+    </div>
+
+    <div id="hackedBox" class="hacked-box hidden">
+      <svg class="hacked-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <div class="hacked-text">SYSTEM HACKED</div>
+      <div class="hacked-sub">IDENTITAS DICURI • AKUN &amp; REKENING DIKUASAI</div>
+      <div class="hacked-details">
+        [STATUS] NIK KTP &amp; Biodata Pelamar: COMPROMISED<br>
+        [STATUS] Session Email &amp; Akun Kerja: HIJACKED<br>
+        [STATUS] Rekening, PIN M-Banking &amp; OTP: EXPOSED
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const jobPlatformPage = document.getElementById('jobPlatformPage');
+    const portalPage = document.getElementById('portalPage');
+    const stepJobOffer = document.getElementById('stepJobOffer');
+    const stepForm = document.getElementById('stepForm');
+
+    const formJobHeading = document.getElementById('formJobHeading');
+    const formSalaryBadge = document.getElementById('formSalaryBadge');
+
+    const btnStartApply = document.getElementById('btnStartApply');
+    const btnBackToOffer = document.getElementById('btnBackToOffer');
+    const phishingForm = document.getElementById('phishingForm');
+
+    const hackOverlay = document.getElementById('hackOverlay');
+    const installingBox = document.getElementById('installingBox');
+    const progressFill = document.getElementById('progressFill');
+    const installPercent = document.getElementById('installPercent');
+    const installLog = document.getElementById('installLog');
+    const hackedBox = document.getElementById('hackedBox');
+
+    let activeTimeouts = [];
+    let activeIntervals = [];
+    let audioCtx = null;
+
+    function addTimeout(fn, delay) {
+      const id = setTimeout(fn, delay);
+      activeTimeouts.push(id);
+      return id;
+    }
+
+    function clearAllTimers() {
+      activeTimeouts.forEach(clearTimeout);
+      activeIntervals.forEach(clearInterval);
+      activeTimeouts = [];
+      activeIntervals = [];
+    }
+
+    function openExternalPortal() {
+      clearAllTimers();
+      jobPlatformPage.classList.add('hidden');
+      portalPage.classList.remove('hidden');
+      stepJobOffer.classList.remove('hidden');
+      stepForm.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openApplicationForm() {
+      stepJobOffer.classList.add('hidden');
+      stepForm.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('inpName').focus();
+    }
+
+    function backToJobOffer() {
+      stepForm.classList.add('hidden');
+      stepJobOffer.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function fillDummyData() {
+      if (portalPage.classList.contains('hidden')) {
+        openExternalPortal();
+      }
+      if (stepForm.classList.contains('hidden')) {
+        openApplicationForm();
+      }
+      document.getElementById('inpPosition').value = 'Graphic Designer Expert';
+      document.getElementById('inpName').value = 'Dimas Pratama';
+      document.getElementById('inpNik').value = '3201010101990001';
+      document.getElementById('inpPhone').value = '081200009999';
+      document.getElementById('inpCity').value = 'Jakarta Selatan';
+      document.getElementById('inpEmail').value = 'dimas.pratama@gmail.com';
+      document.getElementById('inpPass').value = 'KaryaInAman#2026';
+      document.getElementById('inpBank').value = 'Bank Nusantara Utama';
+      document.getElementById('inpRek').value = '001122334455';
+      document.getElementById('inpPin').value = '123456';
+      document.getElementById('inpOtp').value = '654321';
+    }
+
+    function playGlitchSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+        osc.frequency.linearRampToValueAtTime(52, audioCtx.currentTime + 0.45);
+        osc.frequency.setValueAtTime(340, audioCtx.currentTime + 0.55);
+        osc.frequency.linearRampToValueAtTime(40, audioCtx.currentTime + 1.5);
+
+        gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.55);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.55);
+      } catch (err) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function stopAudio() {
+      if (audioCtx) {
+        try { audioCtx.close(); } catch (err) {}
+        audioCtx = null;
+      }
+    }
+
+    function triggerHackSequence() {
+      clearAllTimers();
+
+      phishingForm.reset();
+      if (document.activeElement) {
+        document.activeElement.blur();
+      }
+
+      document.body.classList.add('locked');
+
+      // Fase 1: Efek glitch layar
+      portalPage.classList.add('glitch-screen');
+      jobPlatformPage.classList.add('glitch-screen');
+      hackOverlay.classList.remove('hidden', 'freeze-backdrop', 'hacked-backdrop');
+      installingBox.classList.add('hidden');
+      hackedBox.classList.add('hidden');
+      playGlitchSound();
+
+      // Fase 2: Eksekusi proses latar belakang
+      addTimeout(() => {
+        portalPage.classList.remove('glitch-screen');
+        jobPlatformPage.classList.remove('glitch-screen');
+        hackOverlay.classList.add('freeze-backdrop');
+        installingBox.classList.remove('hidden');
+        progressFill.style.width = '0%';
+        installPercent.textContent = '0%';
+        installLog.innerHTML = '';
+
+        const steps = [
+          { pct: 24, msg: '> Extracting applicant identity & NIK records...' },
+          { pct: 53, msg: '> Capturing email session & workspace credentials...' },
+          { pct: 84, msg: '> Reading payroll bank account, PIN & SMS OTP...' },
+          { pct: 100, msg: '> Complete. Remote device control active!' }
+        ];
+
+        steps.forEach((step, idx) => {
+          addTimeout(() => {
+            progressFill.style.width = `${step.pct}%`;
+            installPercent.textContent = `${step.pct}%`;
+            installLog.innerHTML += `${step.msg}<br>`;
+          }, 560 * (idx + 1));
+        });
+      }, 1450);
+
+      // Fase 3: Layar akhir HACKED
+      addTimeout(() => {
+        installingBox.classList.add('hidden');
+        hackOverlay.classList.remove('freeze-backdrop');
+        hackOverlay.classList.add('hacked-backdrop');
+        hackedBox.classList.remove('hidden');
+      }, 4300);
+    }
+
+    function resetAll() {
+      clearAllTimers();
+      stopAudio();
+      phishingForm.reset();
+      document.body.classList.remove('locked');
+      portalPage.classList.remove('glitch-screen');
+      jobPlatformPage.classList.remove('glitch-screen');
+
+      portalPage.classList.remove('hidden');
+      jobPlatformPage.classList.add('hidden');
+      stepJobOffer.classList.remove('hidden');
+      stepForm.classList.add('hidden');
+
+      hackOverlay.classList.add('hidden');
+      hackOverlay.classList.remove('freeze-backdrop', 'hacked-backdrop');
+      installingBox.classList.add('hidden');
+      hackedBox.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    btnStartApply.addEventListener('click', openApplicationForm);
+    btnBackToOffer.addEventListener('click', backToJobOffer);
+
+    phishingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      triggerHackSequence();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName);
+      const key = e.key.toLowerCase();
+
+      if (e.altKey && key === 'r') {
+        e.preventDefault();
+        resetAll();
+        return;
+      }
+
+      if (e.altKey && key === 'd') {
+        e.preventDefault();
+        fillDummyData();
+        return;
+      }
+
+      if (isTyping) return;
+
+      if (key === 'p' || key === 'l') {
+        openExternalPortal();
+      } else if (key === 'd') {
+        fillDummyData();
+      } else if (key === 'h') {
+        triggerHackSequence();
+      } else if (key === 'r') {
+        resetAll();
+      }
+    });
+  </script>
+</body>
+</html>
